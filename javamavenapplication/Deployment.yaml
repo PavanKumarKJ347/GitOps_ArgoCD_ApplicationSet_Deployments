@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: maven-deployment
+  namespace: production
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      application: maven
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+  minReadySeconds: 30
+  template:
+    metadata:
+      name: maven-pod
+      labels:
+        application: maven
+    spec:
+      containers:
+      - name: maven-container
+        image: devopscloudautomation/webapplication:1
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
