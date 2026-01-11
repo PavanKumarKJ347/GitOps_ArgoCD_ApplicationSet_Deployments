@@ -62,4 +62,3 @@ spec:
           value: Production
         - name: MONGO_INITDB_ROOT_PASSWORD
           value: Production123
-          
